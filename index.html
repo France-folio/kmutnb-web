@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Studio — Design that feels effortless</title>
+    <meta
+      name="description"
+      content="Create a striking first impression with a polished landing page built for modern brands."
+    />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.08);
+        --panel-strong: rgba(255, 255, 255, 0.14);
+        --text: #f8fbff;
+        --muted: #a8bacd;
+        --accent: #6ee7f9;
+        --accent-2: #8b5cf6;
+        --border: rgba(255, 255, 255, 0.16);
+        --shadow: 0 20px 60px rgba(3, 10, 24, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(110, 231, 249, 0.22), transparent 24%),
+          radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.2), transparent 20%),
+          var(--bg);
+        line-height: 1.6;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      .container {
+        width: min(1160px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(10px);
+        background: rgba(7, 17, 31, 0.72);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover { color: var(--text); }
+
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgba(110, 231, 249, 0.25);
+        background: rgba(110, 231, 249, 0.12);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.92rem;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 4.3vw, 4rem);
+        line-height: 1.08;
+        margin: 0 0 1rem;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 620px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.7rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 12px 30px rgba(110, 231, 249, 0.2);
+        color: #02141f;
+      }
+      .btn-secondary {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+      }
+
+      .hero-card {
+        padding: 1.2rem;
+        background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        color: var(--muted);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .metric {
+        padding: 0.95rem;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.3rem;
+        color: var(--text);
+      }
+
+      section { padding: 2rem 0 3rem; }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+
+      .section-title h2 { margin: 0; font-size: 1.3rem; }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .feature-card, .testimonial-card {
+        padding: 1.2rem;
+        border-radius: 20px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .feature-card h3 { margin: 0.4rem 0; }
+      .feature-card p, .testimonial-card p { color: var(--muted); margin: 0; }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .quote {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .person {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+
+      .cta {
+        margin-top: 1rem;
+        padding: 2rem;
+        border-radius: 24px;
+        text-align: center;
+        background: linear-gradient(135deg, rgba(110,231,249,0.18), rgba(139,92,246,0.16));
+        border: 1px solid var(--border);
+      }
+
+      footer { padding: 1rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
+
+      @media (max-width: 860px) {
+        .hero-grid, .feature-grid, .testimonial-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .nav-links { display: none; }
+        .hero { padding-top: 3rem; }
+        .actions { flex-direction: column; }
+        .btn { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="#" class="brand">Nova<span>Studio</span></a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#stories">Stories</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">✨ Launch faster with bold digital presence</div>
+            <h1>Turn first impressions into lasting momentum.</h1>
+            <p>
+              Build a refined online story with elegant layouts, crisp messaging, and a conversion-focused experience that feels premium from the first scroll.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#contact">Start your project</a>
+              <a class="btn btn-secondary" href="#features">Explore features</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="card-top">
+              <strong>Performance snapshot</strong>
+              <span>Live</span>
+            </div>
+            <div style="height: 180px; border-radius: 16px; background: linear-gradient(135deg, rgba(110,231,249,0.25), rgba(139,92,246,0.25)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700;">
+              4.9/5
+            </div>
+            <div class="metrics">
+              <div class="metric">
+                <strong>+180%</strong>
+                <span>Engagement</span>
+              </div>
+              <div class="metric">
+                <strong>24/7</strong>
+                <span>Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-title">
+            <h2>Why teams choose Nova</h2>
+            <span style="color: var(--muted);">Designed to impress</span>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Modern visuals</h3>
+              <p>Immersive gradients, soft glass effects, and polished layouts that feel instantly premium.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Clear messaging</h3>
+              <p>Every section guides visitors naturally toward action with thoughtful structure and copy.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Fast launch</h3>
+              <p>Ready-made sections make it easy to ship a beautiful experience without friction.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="stories">
+        <div class="container">
+          <div class="section-title">
+            <h2>Trusted by ambitious brands</h2>
+            <span style="color: var(--muted);">Client love notes</span>
+          </div>
+          <div class="testimonial-grid">
+            <article class="testimonial-card">
+              <p class="quote">“The page feels cinematic and effortless. Our launch week was our strongest yet.”</p>
+              <div class="person">
+                <div class="avatar">AL</div>
+                <div>
+                  <strong>Alice Lee</strong><br />
+                  <span style="color: var(--muted);">Northstar Labs</span>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card">
+              <p class="quote">“It helped us look more premium overnight while keeping the experience simple.”</p>
+              <div class="person">
+                <div class="avatar">DM</div>
+                <div>
+                  <strong>Daniel M.</strong><br />
+                  <span style="color: var(--muted);">Aural Studio</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="cta">
+            <h2 style="margin-top: 0;">Ready to make your launch unforgettable?</h2>
+            <p style="color: var(--muted); max-width: 640px; margin: 0 auto 1rem;">
+              Let’s create a landing page that brings your vision to life with clarity, energy, and polish.
+            </p>
+            <a class="btn btn-primary" href="mailto:hello@novastudio.com">Book a discovery call</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 Nova Studio. Crafted for bold ideas.</div>
+    </footer>
+  </body>
+</html>
