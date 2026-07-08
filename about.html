@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Nova Studio</title>
+    <meta
+      name="description"
+      content="Learn more about Nova Studio and the values behind our modern digital experiences."
+    />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.08);
+        --text: #f8fbff;
+        --muted: #a8bacd;
+        --accent: #6ee7f9;
+        --accent-2: #8b5cf6;
+        --border: rgba(255, 255, 255, 0.16);
+        --shadow: 0 20px 60px rgba(3, 10, 24, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(110, 231, 249, 0.2), transparent 24%),
+          radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.18), transparent 20%),
+          var(--bg);
+        line-height: 1.6;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(10px);
+        background: rgba(7, 17, 31, 0.74);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .brand { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .brand span { color: var(--accent); }
+      .nav-links { display: flex; gap: 1.2rem; color: var(--muted); }
+      .nav-links a:hover { color: var(--text); }
+
+      .hero {
+        padding: 4.5rem 0 3rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgba(110, 231, 249, 0.25);
+        background: rgba(110, 231, 249, 0.12);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.92rem;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 3.7vw, 3rem);
+        line-height: 1.1;
+        margin: 0 0 1rem;
+      }
+
+      .hero p, .section p, .card p { color: var(--muted); }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1.2rem;
+        padding: 0.9rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #02141f;
+        box-shadow: 0 12px 30px rgba(110, 231, 249, 0.2);
+      }
+
+      .panel {
+        padding: 1.3rem;
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .stat {
+        padding: 0.9rem;
+        border-radius: 16px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+      }
+
+      .stat strong { display: block; font-size: 1.15rem; color: var(--text); }
+
+      section { padding: 1.2rem 0 2.4rem; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .card {
+        padding: 1.2rem;
+        border-radius: 20px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      footer { padding: 1rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
+
+      @media (max-width: 780px) {
+        .hero-grid, .grid { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 620px) {
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="index.html" class="brand">Nova<span>Studio</span></a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">🌟 About our creative approach</div>
+            <h1>We shape digital experiences that feel thoughtful, modern, and memorable.</h1>
+            <p>
+              Nova Studio blends strategy, design, and storytelling to create landing pages and brand experiences that connect instantly with audiences.
+            </p>
+            <a class="btn" href="index.html">Back to home</a>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">What drives us</h3>
+            <p>
+              We focus on clarity, elegance, and momentum so every visitor leaves with confidence in your brand.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <strong>10+</strong>
+                <span>Years of experience</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>Tailored design</span>
+              </div>
+              <div class="stat">
+                <strong>24/7</strong>
+                <span>Creative support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container grid">
+          <article class="card">
+            <h3>Our mission</h3>
+            <p>
+              To help ambitious brands present themselves with confidence through thoughtful design and concise messaging.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Our values</h3>
+            <p>
+              We value simplicity, polish, and a human-centered design process that keeps the experience beautiful and intuitive.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 Nova Studio. Crafted for bold ideas.</div>
+    </footer>
+  </body>
+</html>
