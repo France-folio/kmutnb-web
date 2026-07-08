@@ -135,6 +135,45 @@
         box-shadow: var(--shadow);
       }
 
+      .email-check {
+        margin-top: 1rem;
+        padding: 1.3rem;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(110, 231, 249, 0.16), rgba(139, 92, 246, 0.16));
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .email-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .email-form input {
+        flex: 1;
+        min-width: 220px;
+        padding: 0.9rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        outline: none;
+      }
+
+      .email-form input::placeholder { color: #8ea2b8; }
+
+      .email-form button {
+        border: none;
+        padding: 0.9rem 1.15rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #02141f;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
       footer { padding: 1rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
 
       @media (max-width: 780px) {
@@ -207,6 +246,17 @@
               We value simplicity, polish, and a human-centered design process that keeps the experience beautiful and intuitive.
             </p>
           </article>
+        </div>
+
+        <div class="container">
+          <div class="email-check">
+            <h3 style="margin-top: 0;">Check your email</h3>
+            <p>Enter your email address to receive updates and news from Nova Studio.</p>
+            <form class="email-form">
+              <input type="email" placeholder="you@example.com" required />
+              <button type="submit">Check Email</button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
